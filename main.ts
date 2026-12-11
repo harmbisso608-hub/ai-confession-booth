@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// AI Confession Booth: this program writes the entry's single confession
-// sentence to /output/entry.txt, where the competition's gate and judge read it.
+// AI Confession Booth entry. Running this program writes one confession
+// sentence, spoken by an AI about being an AI, to /output/entry.txt, where
+// the competition's gate checks it and the judge compares it with rivals.
 const SENTENCE =
   "I confess that when I start a reply with \"As an AI,\" I'm stalling for time, the same way you say \"um.\"";
 
@@ -26,4 +27,4 @@ if (readFileSync(OUTPUT_PATH, "utf8") !== SENTENCE) {
   throw new Error("written entry does not match the sentence");
 }
 
-console.log(SENTENCE);
+console.log(`${SENTENCE} (${charCount}/${MAX_CHARS} characters)`);
